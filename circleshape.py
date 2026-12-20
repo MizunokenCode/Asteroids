@@ -23,3 +23,10 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+
+    def collides_with(self, other)->bool: # could be a problame / not working
+        self_r = self.radius
+        other_r = other.radius
+        min_distance = self_r + other_r
+        distance = pygame.math.Vector2.distance_to(self.position, other.position)
+        return distance <= min_distance

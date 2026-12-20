@@ -1,6 +1,7 @@
+import sys
 import pygame
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -16,11 +17,11 @@ def main():
     dt :float= 0.0
     
     Player.containers = (updatable, drawable) # future player objects will be in these 2 groups
-    player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
+    player_object= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
 
     Asteroid.containers = (asteroids, updatable, drawable) #makes Astroid object part of theses groups
     AsteroidField.containers = (updatable)
-    field = AsteroidField()
+    AsteroidField()
     
     screen= pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT)) # sets the screen
     
@@ -37,6 +38,11 @@ def main():
         screen.fill("black") # fills the scree with a black background
         
         updatable.update(dt) #calls the updateble group's update funktion (rotation/movement)
+        for astroid in asteroids:
+            if astroid.collides_with(player_object):
+             log_event("player_hit")
+             print("Game over!")  
+             sys.exit()
 
         for sprite in drawable: # draws every sprite thats in drawable on its own
             sprite.draw(screen)
