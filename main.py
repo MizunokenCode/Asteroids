@@ -18,9 +18,11 @@ def main():
             if event.type == pygame.QUIT: # checks if the window close button is pressed
                 return # and exist the game loop (closes the window)
         screen.fill("black")
+        player_object.update(dt)
         player_object.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) /1000
+        
         
 
 
