@@ -1,13 +1,13 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED
+from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED
 
 class Player(CircleShape):
     def __init__(self, x:float, y:float):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation: float = 0.0
     
-    def triangle(self) -> list[pygame.Vector2]:
+    def triangle(self) -> list[pygame.Vector2]: # calculates the 3 points needed to draw the triangle
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
         a = self.position + forward * self.radius
@@ -15,16 +15,26 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
 
-    def draw(self, screen):
+    def draw(self, screen): # draws the triangle when called
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
 
-    def rotate(self, dt):
+    def rotate(self, dt): #adds the PLAYER_TURN_SPEED * dt (Frames /1000) to self.rotation
         self.rotation = self.rotation + (PLAYER_TURN_SPEED * dt)
 
     def update(self, dt: float) -> None:
-        keys = pygame.key.get_pressed()
+        keys = pygame.key.get_pressed() # the pressed key is stored in keys
 
-        if keys[pygame.K_LEFT]:
+        if keys[pygame.K_LEFT]: # if the LEFT key is pressed rotate left
             self.rotate(-dt)
-        if keys[pygame.K_RIGHT]:
+        if keys[pygame.K_RIGHT]: # if the RIGHT key is presse rotate right
              self.rotate(dt)
+        if keys[pygame.K_UP]: # if UP is pressed call .move() to move forward 
+            self.move(dt)
+        if keys[pygame.K_DOWN]: # if DOWN is pressed call .move() with -dt so the movement is backwards
+            self.move(-dt)
+
+    def move(self, dt) -> None:
+        unit_vector = pygame.Vector2(0, 1) # calls a vector
+        rotated_vector= unit_vector.rotate(self.rotation) # rotates the vector to the player rotation
+        rotated_vector_with_speed = rotated_vector * PLAYER_SPEED * dt # adds the player speed to the rotated vector
+        self.position += rotated_vector_with_speed # adds the end vector to player position
