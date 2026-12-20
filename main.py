@@ -5,22 +5,38 @@ from player import Player
 
 def main():
     pygame.init() # starts the pygame 
-    clock = pygame.time.Clock()
+    
+    updatable = pygame.sprite.Group() # creates a sprite group
+    drawable = pygame.sprite.Group() # creates a sprite group
+    
+    clock = pygame.time.Clock() #init the clock
     dt :float= 0.0
+    
+    Player.containers = (updatable, drawable) # future player objects will be in these 2 groups
+    player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
+    
     screen= pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT)) # sets the screen
+    
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-    player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
+    
     while True:
-        log_state()
+        log_state() #logs the game with logger.py
         for event in pygame.event.get():
             if event.type == pygame.QUIT: # checks if the window close button is pressed
                 return # and exist the game loop (closes the window)
+        
         screen.fill("black") # fills the scree with a black background
-        player_object.update(dt) #calls the Player object update funktion (rotation/movement)
-        player_object.draw(screen) #calss the draw method to draw the player
+        
+        updatable.update(dt) #calls the updateble group's update funktion (rotation/movement)
+
+        for sprite in drawable: # draws every sprite thats in drawable on its own
+            sprite.draw(screen)
+        
+        
         pygame.display.flip() # reders everything on the screen
+        
         dt = clock.tick(60) /1000 # fixes the frame rate to 60 and calculates dt needed for update(moving)
         
         
