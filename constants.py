@@ -26,3 +26,11 @@ POSSIBLE_COLORS = [
     "white",
     "purple"
 ]
+POSSIBLE_SPEED_MODIFIER = [
+    1.2, # red
+    1.1, #orange
+    1.3, #green
+    1.4, #gray
+    1, #white
+    2 #purple
+]

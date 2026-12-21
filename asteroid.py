@@ -12,12 +12,13 @@ class Asteroid(CircleShape):
         super().__init__(x, y, radius)
         color_index = random.randint(0,len(POSSIBLE_COLORS)-1)
         self.color = POSSIBLE_COLORS[color_index]
+        self.speed_mod = POSSIBLE_SPEED_MODIFIER[color_index]
 
     def draw(self, screen) -> None:
         pygame.draw.circle(screen, self.color, self.position, self.radius, LINE_WIDTH)
 
     def update(self, dt)->None:
-        self.position += self.velocity * dt
+        self.position += self.velocity * dt * self.speed_mod
 
     # checks if the Astriod is bigger than the Min_radius if TRUE creates 2 new faster ones at radom angels
     def split(self):

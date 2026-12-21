@@ -1,6 +1,10 @@
 [![Boot.dev Build Asteroids using Python and Pygame certificate](https://api.boot.dev/v1/static/certificate/e03ace7f-987d-4c90-82f2-52d8a1e1639f)](https://www.boot.dev/certificates/e03ace7f-987d-4c90-82f2-52d8a1e1639f)
 
 
+how to play:
+movement : WASD or UP,DOWN,RIGHT,LEFT
+shooting: space or x
+
 Tips for extentions
 You've done all the required steps, but if you'd like to make the game your own, here are some ideas:
 

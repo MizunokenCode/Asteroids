@@ -52,8 +52,10 @@ class Player(CircleShape):
         if keys[pygame.K_s]: # if s is pressed call .move() with -dt so the movement is backwards
             self.move(-dt)
 
-
         if keys[pygame.K_SPACE]: # if space is pressed call .shoot()
+            self.shoot()
+        
+        if keys[pygame.K_x]: # if x is pressed call .shoot()
             self.shoot()
 
     def move(self, dt) -> None:
