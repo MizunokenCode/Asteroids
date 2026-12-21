@@ -3,31 +3,40 @@
 
 how to play:
 movement : WASD or UP,DOWN,RIGHT,LEFT
+
 shooting: space or x
+
+
+
+thinks i want to add:
+1. movement boundary of the screen for the player
+2. maybe astriod bouncing on the screen border
+
+
 
 Tips for extentions
 You've done all the required steps, but if you'd like to make the game your own, here are some ideas:
 
-1.Add a scoring system
+1. Add a scoring system
 
-2.Implement multiple lives and respawning
+2. Implement multiple lives and respawning
 
-3.Add an explosion effect for the asteroids
+3. Add an explosion effect for the asteroids
 
-4.Add acceleration to the player movement
+4. Add acceleration to the player movement
 
-5.Make the objects wrap around the screen instead of disappearing
+5. Make the objects wrap around the screen instead of disappearing
 
-6.Add a background image
+6. Add a background image
 
-7.Create different weapon types
+7. Create different weapon types
 
-8.Make the asteroids lumpy instead of perfectly round
+8. Make the asteroids lumpy instead of perfectly round
 
-9.Make the ship have a triangular hitbox instead of a circular one
+9. Make the ship have a triangular hitbox instead of a circular one
 
-10.Add a shield power-up
+10. Add a shield power-up
 
-11.Add a speed power-up
+11. Add a speed power-up
 
-12.Add bombs that can be dropped
+12. Add bombs that can be dropped
