@@ -27,12 +27,28 @@ class Player(CircleShape):
 
         if keys[pygame.K_LEFT]: # if the LEFT key is pressed rotate left
             self.rotate(-dt)
+
+        if keys[pygame.K_a]: # if the a key is pressed rotate left
+            self.rotate(-dt)
+        
         if keys[pygame.K_RIGHT]: # if the RIGHT key is presse rotate right
              self.rotate(dt)
+
+        if keys[pygame.K_d]: # if the d key is presse rotate right
+            self.rotate(dt)
+        
         if keys[pygame.K_UP]: # if UP is pressed call .move() to move forward 
             self.move(dt)
+
+        if keys[pygame.K_w]: # if w is pressed call .move() to move forward 
+            self.move(dt)
+
         if keys[pygame.K_DOWN]: # if DOWN is pressed call .move() with -dt so the movement is backwards
             self.move(-dt)
+
+        if keys[pygame.K_s]: # if s is pressed call .move() with -dt so the movement is backwards
+            self.move(-dt)
+
         if keys[pygame.K_SPACE]: # if space is pressed call .shoot()
             self.shoot()
 
