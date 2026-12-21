@@ -52,7 +52,7 @@ def main():
             for shot in shots:
                 if astriod.collides_with(shot):
                     log_event("asteroid_shot")
-                    astriod.kill()
+                    astriod.split()
                     shot.kill()
 
         for sprite in drawable: # draws every sprite thats in drawable on its own
