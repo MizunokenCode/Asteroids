@@ -9,6 +9,7 @@ from shot import Shot
 
 def main():
     pygame.init() # starts the pygame 
+    my_font= pygame.font.SysFont(FONT, FONT_SIZE) #makes the font for the scoreboad
     hits = 0
 
     # container set up
@@ -28,6 +29,7 @@ def main():
     AsteroidField()
     
     screen= pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT)) # sets the screen
+    scoreboard = my_font.render("text", True ,FONT_COLOR)
     
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -38,7 +40,7 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT: # checks if the window close button is pressed
                 return # and exist the game loop (closes the window)
-        
+        scoreboard = my_font.render(f"score: {hits}", True ,FONT_COLOR)# renders the Font text
         screen.fill("black") # fills the scree with a black background
         
         updatable.update(dt) #calls the updateble group's update funktion (rotation/movement)
@@ -61,7 +63,7 @@ def main():
         for sprite in drawable: # draws every sprite thats in drawable on its own
             sprite.draw(screen)
         
-        
+        screen.blit(scoreboard,(SCREEN_WIDTH-100,SCREEN_HEIGHT -50)) #prints the Rendered text at the logation
         pygame.display.flip() # reders everything on the screen
         
         dt = clock.tick(60) /1000 # fixes the frame rate to 60 and calculates dt needed for update(moving)

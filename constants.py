@@ -34,3 +34,8 @@ POSSIBLE_SPEED_MODIFIER = [
     1, #white
     2 #purple
 ]
+
+#scoreboard
+FONT = "Open Sans"
+FONT_SIZE = 20
+FONT_COLOR = "white"
