@@ -48,6 +48,13 @@ def main():
              print("Game over!")  
              sys.exit()
 
+        for astriod in asteroids: # checks if astriods collide with shots if True kills astriod and shot
+            for shot in shots:
+                if astriod.collides_with(shot):
+                    log_event("asteroid_shot")
+                    astriod.kill()
+                    shot.kill()
+
         for sprite in drawable: # draws every sprite thats in drawable on its own
             sprite.draw(screen)
         
