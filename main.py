@@ -3,12 +3,13 @@ import pygame
 from constants import *
 from logger import log_state, log_event
 from player import Player
-from asteroid import Asteroid
+from asteroid import Asteroid 
 from asteroidfield import AsteroidField
 from shot import Shot
 
 def main():
     pygame.init() # starts the pygame 
+    hits = 0
 
     # container set up
     updatable = pygame.sprite.Group() # creates a sprite group
@@ -46,11 +47,13 @@ def main():
             if astroid.collides_with(player_object):
              log_event("player_hit")
              print("Game over!")  
+             print(f"the hit count is {hits}")
              sys.exit()
 
         for astriod in asteroids: # checks if astriods collide with shots if True kills astriod and shot
             for shot in shots:
                 if astriod.collides_with(shot):
+                    hits += 1
                     log_event("asteroid_shot")
                     astriod.split()
                     shot.kill()

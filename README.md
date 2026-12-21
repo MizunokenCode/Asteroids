@@ -1,1 +1,29 @@
 [![Boot.dev Build Asteroids using Python and Pygame certificate](https://api.boot.dev/v1/static/certificate/e03ace7f-987d-4c90-82f2-52d8a1e1639f)](https://www.boot.dev/certificates/e03ace7f-987d-4c90-82f2-52d8a1e1639f)
+
+
+Tips for extentions
+You've done all the required steps, but if you'd like to make the game your own, here are some ideas:
+
+1.Add a scoring system
+
+2.Implement multiple lives and respawning
+
+3.Add an explosion effect for the asteroids
+
+4.Add acceleration to the player movement
+
+5.Make the objects wrap around the screen instead of disappearing
+
+6.Add a background image
+
+7.Create different weapon types
+
+8.Make the asteroids lumpy instead of perfectly round
+
+9.Make the ship have a triangular hitbox instead of a circular one
+
+10.Add a shield power-up
+
+11.Add a speed power-up
+
+12.Add bombs that can be dropped
