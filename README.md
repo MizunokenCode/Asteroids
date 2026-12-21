@@ -9,15 +9,17 @@ shooting: space or x
 
 
 thinks i want to add:
-1. movement boundary of the screen for the player
-2. maybe astriod bouncing on the screen border
+1. maybe astriod bouncing on the screen border
+2. maybe themself as well (maybe scale with the score)
+3. diffrent move ability for the diffrent colors of astriod´s
+4. player power up (faster shot´s ,bigger shots but slower, bombs)
 
 
 
 Tips for extentions
 You've done all the required steps, but if you'd like to make the game your own, here are some ideas:
 
-1. Add a scoring system
+1. Add a scoring system X
 
 2. Implement multiple lives and respawning
 
