@@ -5,20 +5,23 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init() # starts the pygame 
-    
+
+    # container set up
     updatable = pygame.sprite.Group() # creates a sprite group
     drawable = pygame.sprite.Group() # creates a sprite group
     asteroids = pygame.sprite.Group() #creats a sprite group
+    shots = pygame.sprite.Group() #creats a sprite group
     
     clock = pygame.time.Clock() #init the clock
     dt :float= 0.0
     
     Player.containers = (updatable, drawable) # future player objects will be in these 2 groups
+    Shot.containers = (shots, drawable, updatable)
     player_object= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
-
     Asteroid.containers = (asteroids, updatable, drawable) #makes Astroid object part of theses groups
     AsteroidField.containers = (updatable)
     AsteroidField()
@@ -38,7 +41,8 @@ def main():
         screen.fill("black") # fills the scree with a black background
         
         updatable.update(dt) #calls the updateble group's update funktion (rotation/movement)
-        for astroid in asteroids:
+        
+        for astroid in asteroids: # collision dectection between astriod and player
             if astroid.collides_with(player_object):
              log_event("player_hit")
              print("Game over!")  
