@@ -14,7 +14,7 @@ class AsteroidField(pygame.sprite.Sprite):
     edges: tuple[Edge, ...] = (
         (
             pygame.Vector2(1, 0),
-            lambda y: pygame.Vector2(-ASTEROID_MAX_RADIUS, y * SCREEN_HEIGHT),
+            lambda y: pygame.Vector2(-ASTEROID_MAX_RADIUS, y * SCREEN_HEIGHT), 
         ),
         (
             pygame.Vector2(-1, 0),
@@ -39,7 +39,7 @@ class AsteroidField(pygame.sprite.Sprite):
         self.spawn_timer = 0.0
 
     def spawn(
-        self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2
+        self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2,
     ) -> None:
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
@@ -53,7 +53,8 @@ class AsteroidField(pygame.sprite.Sprite):
             edge = random.choice(self.edges)
             speed = random.randint(40, 100)
             velocity = edge[0] * speed
-            velocity = velocity.rotate(random.randint(-30, 30))
+            angle = random.randint(-30, 30)
+            velocity = velocity.rotate(angle)
             position = edge[1](random.uniform(0, 1))
             kind = random.randint(1, ASTEROID_KINDS)
             self.spawn(ASTEROID_MIN_RADIUS * kind, position, velocity)

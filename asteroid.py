@@ -8,8 +8,8 @@ import random
 
 
 class Asteroid(CircleShape):
-    def __init__(self, x:float, y: float, radius: float) -> None:
-        super().__init__(x, y, radius)
+    def __init__(self, x:float, y: float, radius: float,) -> None:
+        super().__init__(x, y, radius,)
         color_index = random.randint(0,len(POSSIBLE_COLORS)-1)
         self.color = POSSIBLE_COLORS[color_index]
         self.speed_mod = POSSIBLE_SPEED_MODIFIER[color_index]
@@ -19,6 +19,32 @@ class Asteroid(CircleShape):
 
     def update(self, dt)->None:
         self.position += self.velocity * dt * self.speed_mod
+        self.warp()
+
+    def warp(self): # checks if they leave the screen and teleports them to the other side of the screen
+        border_x1 = 0 - self.radius
+        border_x2 = SCREEN_WIDTH + self.radius
+        border_y1 = 0 - self.radius
+        border_y2 = SCREEN_HEIGHT + self.radius
+        vector = self.velocity
+
+        if self.position.x <= border_x1 and vector[0] < 0:
+            #print("Warp X-")
+            self.position.x = border_x2 -10
+        if self.position.x >= border_x2 and self.velocity[0] > 0:
+            #print("Warp X+")
+            self.position.x = border_x1 +10
+        
+        if self.position.y <= border_y1 and self.velocity[1] < 0:
+            #print("Warp Y-")
+            self.position.y = border_y2 -10
+        
+        if self.position.y >= border_y2 and self.velocity[1] > 0:
+            #print("Warp Y+")
+            self.position.y = border_y1 +10
+            
+
+    
 
     # checks if the Astriod is bigger than the Min_radius if TRUE creates 2 new faster ones at radom angels
     def split(self):

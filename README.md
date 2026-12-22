@@ -9,7 +9,7 @@ shooting: space or x
 
 
 thinks i want to add:
-1. maybe astriod bouncing on the screen border
+1. maybe astriod bouncing on the screen border (on hold settled on warping from one side to the other for now)
 2. maybe themself as well (maybe scale with the score)
 3. diffrent move ability for the diffrent colors of astriod´s
 4. player power up (faster shot´s ,bigger shots but slower, bombs)
