@@ -6,7 +6,7 @@ from player import Player
 from asteroid import Asteroid 
 from asteroidfield import AsteroidField
 from shot import Shot
-from score import HitScore, KillScore
+from score import HitScore, KillScore, ReviveScore
 
 
 def main():
@@ -29,8 +29,8 @@ def main():
 
     hit_score = HitScore() #creating HitScore object
     kill_score = KillScore()#creating KillScore object
-    ui_group.append(hit_score,)
-    ui_group.append(kill_score)
+    revive_score = ReviveScore()#creates Revive count
+    ui_group.extend((hit_score,kill_score,revive_score))
     Asteroid.containers = (asteroids, updatable, drawable) #makes Astroid object part of theses groups
     AsteroidField.containers = (updatable)
     AsteroidField()
@@ -56,17 +56,27 @@ def main():
         updatable.update(dt) #calls the updateble group's update funktion (rotation/movement)
         
         for astroid in asteroids: # collision dectection between astriod and player
-            if astroid.collides_with(player_object):
-             log_event("player_hit")
-             print("Game over!")  
-             print(f"from {hit_score.hit} targets hit, {kill_score.kill} where kills")
-             sys.exit()
+            if astroid.collides_with(player_object): 
+                a = player_object.revive()
+                if a == 1:
+                    revive_score.subract()
+                    for shot in shots:
+                        shot.kill()
+                    for astriod in asteroids:
+                        astriod.kill()
+                    
+                else:
+                    log_event("player_hit")
+                    print("Game over!")  
+                    print(f"from {hit_score.hit} targets hit, {kill_score.kill} where kills")
+                    sys.exit()
 
         for astriod in asteroids: # checks if astriods collide with shots if True kills astriod and shot
             for shot in shots:
                 if astriod.collides_with(shot):
                     hit_score.add() #add's plus 1 to the hit_score
                     log_event("asteroid_shot")
+                    
                     kill_score.kill += astriod.split() # add's 0 or 1 to kill score and splits/kills the astriods
                     shot.kill()
 

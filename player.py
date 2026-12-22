@@ -8,6 +8,7 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation: float = 0.0
         self.shoot_timer = 0.0
+        self.revies = PLAYER_REVIVES
     
     def triangle(self) -> list[pygame.Vector2]: # calculates the 3 points needed to draw the triangle
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -82,3 +83,12 @@ class Player(CircleShape):
        unit_vector = pygame.Vector2(0,1)
        rotated_vector = unit_vector.rotate(self.rotation)
        shot.velocity= rotated_vector * PLAYER_SHOOT_SPEED
+
+    def revive(self) -> int:
+        if self.revies > 0:
+            self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
+            self.revies -= 1
+            self.position.x = SCREEN_WIDTH /2
+            self.position.y = SCREEN_HEIGHT /2
+            return 1
+        return 0

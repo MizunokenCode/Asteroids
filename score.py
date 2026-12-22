@@ -1,5 +1,6 @@
 import pygame
 from constants import *
+from player import Player
 
 
 
@@ -40,4 +41,17 @@ class KillScore(board):
     
     def render(self):
         self.rendered = self.font.render(f"Kill's: {self.kill}", True ,self.color)
+
+
+class ReviveScore(board):
+    def __init__(self):
+            super().__init__()
+            self.location = REVIVES_LOCATION
+            self.count = PLAYER_REVIVES
+
+    def render(self):
+        self.rendered = self.font.render(f"Revives: {self.count}", True ,self.color)
+
+    def subract(self):
+        self.count -=1
     

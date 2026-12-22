@@ -21,9 +21,8 @@ class Asteroid(CircleShape):
     def update(self, dt)->None:
         self.bounce()
         self.position += self.velocity * dt * self.speed_mod
-        #self.warp()
 
-    def warp(self): # checks if they leave the screen and teleports them to the other side of the screen
+    def warp(self) -> None: # checks if they leave the screen and teleports them to the other side of the screen
         border_x1 = 0 - self.radius
         border_x2 = SCREEN_WIDTH + self.radius
         border_y1 = 0 - self.radius
@@ -46,7 +45,7 @@ class Asteroid(CircleShape):
             self.position.y = border_y1 +10
         
 
-    def bounce(self):
+    def bounce(self)-> None: # checks if an astriod is leaving the screen and bounces it back in 
         border_x1 = 0 + self.radius
         border_x2 = SCREEN_WIDTH - self.radius
         border_y1 = 0 + self.radius
@@ -69,12 +68,12 @@ class Asteroid(CircleShape):
             self.vel_y_flip()
 
 
-    def vel_y_flip(self,):
+    def vel_y_flip(self) -> None:
         Y_velocity = self.velocity.y # writes the y velocity in parameter
         flipe_y = Y_velocity * -1   # flips the +/- of the velocity
         self.velocity.y = flipe_y   #writes the velocity in self.vector
 
-    def vel_x_flip(self):
+    def vel_x_flip(self) -> None:
         x_velocity = self.velocity.x # writes the x velocity in parameter
         fliped_x = x_velocity * -1 # flips the +/- of the velocity
         self.velocity.x = fliped_x #writes the velocity in self.vector
