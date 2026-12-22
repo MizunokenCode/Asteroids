@@ -6,7 +6,7 @@ from player import Player
 from asteroid import Asteroid 
 from asteroidfield import AsteroidField
 from shot import Shot
-from score import HitScore
+from score import HitScore, KillScore
 
 
 def main():
@@ -28,7 +28,9 @@ def main():
     player_object= Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 ) #init the player
 
     hit_score = HitScore() #creating HitScore object
-    ui_group.append(hit_score)
+    kill_score = KillScore()#creating KillScore object
+    ui_group.append(hit_score,)
+    ui_group.append(kill_score)
     Asteroid.containers = (asteroids, updatable, drawable) #makes Astroid object part of theses groups
     AsteroidField.containers = (updatable)
     AsteroidField()
@@ -57,7 +59,7 @@ def main():
             if astroid.collides_with(player_object):
              log_event("player_hit")
              print("Game over!")  
-             print(f"the hit count is {hit_score.hit}")
+             print(f"from {hit_score.hit} targets hit, {kill_score.kill} where kills")
              sys.exit()
 
         for astriod in asteroids: # checks if astriods collide with shots if True kills astriod and shot
@@ -65,7 +67,7 @@ def main():
                 if astriod.collides_with(shot):
                     hit_score.add() #add's plus 1 to the hit_score
                     log_event("asteroid_shot")
-                    astriod.split()
+                    kill_score.kill += astriod.split() # add's 0 or 1 to kill score and splits/kills the astriods
                     shot.kill()
 
         for sprite in drawable: # draws every sprite thats in drawable on its own
