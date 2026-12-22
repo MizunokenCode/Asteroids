@@ -63,6 +63,8 @@ class Player(CircleShape):
         rotated_vector= unit_vector.rotate(self.rotation) # rotates the vector to the player rotation
         rotated_vector_with_speed = rotated_vector * PLAYER_SPEED * dt # adds the player speed to the rotated vector
         self.position += rotated_vector_with_speed # adds the end vector to player position
+        
+        
         if self.position.x > SCREEN_WIDTH:
             self.position.x = SCREEN_WIDTH
         if self.position.x < 0:

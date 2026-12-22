@@ -3,6 +3,7 @@ from circleshape import CircleShape
 from constants import *
 from logger import log_event
 import random
+import math
 
 
 
@@ -18,8 +19,9 @@ class Asteroid(CircleShape):
         pygame.draw.circle(screen, self.color, self.position, self.radius, LINE_WIDTH)
 
     def update(self, dt)->None:
+        self.bounce()
         self.position += self.velocity * dt * self.speed_mod
-        self.warp()
+        #self.warp()
 
     def warp(self): # checks if they leave the screen and teleports them to the other side of the screen
         border_x1 = 0 - self.radius
@@ -42,9 +44,41 @@ class Asteroid(CircleShape):
         if self.position.y >= border_y2 and self.velocity[1] > 0:
             #print("Warp Y+")
             self.position.y = border_y1 +10
-            
+        
 
-    
+    def bounce(self):
+        border_x1 = 0 + self.radius
+        border_x2 = SCREEN_WIDTH - self.radius
+        border_y1 = 0 + self.radius
+        border_y2 = SCREEN_HEIGHT - self.radius
+        
+        if self.position.x <= border_x1 and self.velocity.x < 0:
+            self.position.x = border_x1
+            self.vel_x_flip()
+
+        if self.position.x >= border_x2 and self.velocity.x > 0:
+            self.position.x = border_x2
+            self.vel_x_flip()
+
+        if self.position.y <= border_y1 and self.velocity.y < 0:
+            self.position.y = border_y1
+            self.vel_y_flip()
+
+        if self.position.y >= border_y2 and self.velocity.y > 0:
+            self.position.y = border_y2
+            self.vel_y_flip()
+
+
+    def vel_y_flip(self,):
+        Y_velocity = self.velocity.y # writes the y velocity in parameter
+        flipe_y = Y_velocity * -1   # flips the +/- of the velocity
+        self.velocity.y = flipe_y   #writes the velocity in self.vector
+
+    def vel_x_flip(self):
+        x_velocity = self.velocity.x # writes the x velocity in parameter
+        fliped_x = x_velocity * -1 # flips the +/- of the velocity
+        self.velocity.x = fliped_x #writes the velocity in self.vector
+
 
     # checks if the Astriod is bigger than the Min_radius if TRUE creates 2 new faster ones at radom angels
     def split(self):
