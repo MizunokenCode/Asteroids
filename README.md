@@ -6,6 +6,17 @@ movement : WASD or UP,DOWN,RIGHT,LEFT
 
 shooting: space or x
 
+how to play:
+1. you need to have uv pakage manager installed
+2. you need to have python3.13
+3. make a venv with python3.13 using uv
+4. add the lybary 
+
+after copying the repo if you run on a unix like system that can read shell scrips you. you open the Terminal and execute the path to astriod.sh
+(may need to give the scip executable prems)
+
+other wise open the priject in an IDE and run `uv run main.py`
+
 
 
 thinks i want to add:
@@ -21,7 +32,7 @@ You've done all the required steps, but if you'd like to make the game your own,
 
 1. Add a scoring system X
 
-2. Implement multiple lives and respawning
+2. Implement multiple lives and respawning X
 
 3. Add an explosion effect for the asteroids
 
