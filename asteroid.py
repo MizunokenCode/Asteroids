@@ -45,39 +45,6 @@ class Asteroid(CircleShape):
             self.position.y = border_y1 +10
         
 
-    def bounce(self)-> None: # checks if an astriod is leaving the screen and bounces it back in 
-        border_x1 = 0 + self.radius
-        border_x2 = SCREEN_WIDTH - self.radius
-        border_y1 = 0 + self.radius
-        border_y2 = SCREEN_HEIGHT - self.radius
-        
-        if self.position.x <= border_x1 and self.velocity.x < 0:
-            self.position.x = border_x1
-            self.vel_x_flip()
-
-        if self.position.x >= border_x2 and self.velocity.x > 0:
-            self.position.x = border_x2
-            self.vel_x_flip()
-
-        if self.position.y <= border_y1 and self.velocity.y < 0:
-            self.position.y = border_y1
-            self.vel_y_flip()
-
-        if self.position.y >= border_y2 and self.velocity.y > 0:
-            self.position.y = border_y2
-            self.vel_y_flip()
-
-
-    def vel_y_flip(self) -> None:
-        Y_velocity = self.velocity.y # writes the y velocity in parameter
-        flipe_y = Y_velocity * -1   # flips the +/- of the velocity
-        self.velocity.y = flipe_y   #writes the velocity in self.vector
-
-    def vel_x_flip(self) -> None:
-        x_velocity = self.velocity.x # writes the x velocity in parameter
-        fliped_x = x_velocity * -1 # flips the +/- of the velocity
-        self.velocity.x = fliped_x #writes the velocity in self.vector
-
 
     # checks if the Astriod is bigger than the Min_radius if TRUE creates 2 new faster ones at radom angels
     def split(self):

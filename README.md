@@ -1,7 +1,7 @@
 [![Boot.dev Build Asteroids using Python and Pygame certificate](https://api.boot.dev/v1/static/certificate/e03ace7f-987d-4c90-82f2-52d8a1e1639f)](https://www.boot.dev/certificates/e03ace7f-987d-4c90-82f2-52d8a1e1639f)
 
 
-how to play:
+controls:
 movement : WASD or UP,DOWN,RIGHT,LEFT
 
 shooting: space or x
@@ -10,13 +10,9 @@ how to play:
 1. you need to have uv pakage manager installed
 2. you need to have python3.13
 3. make a venv with python3.13 using uv
-4. add the lybary 
-
-after copying the repo if you run on a unix like system that can read shell scrips you. you open the Terminal and execute the path to astriod.sh
-(may need to give the scip executable prems)
-
-other wise open the priject in an IDE and run `uv run main.py`
-
+4. add the lybary pygame 2.6.1
+5. with an unix-like system run the astriod.sh file (give it executable prems if it doesnt work)
+6. or open it in an IDE and run `uv run main.py` when the venv is active
 
 
 thinks i want to add:

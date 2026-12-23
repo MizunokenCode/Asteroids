@@ -15,4 +15,5 @@ class Shot(CircleShape):
         self.life_time -= dt
         if self.life_time <= 0:
             self.kill()
+        self.bounce()
         self.position += self.velocity * dt
