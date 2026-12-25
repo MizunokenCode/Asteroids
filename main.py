@@ -43,7 +43,7 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     
     while True:
-        log_state() #logs the game with logger.py
+        #log_state() #logs the game with logger.py
         for event in pygame.event.get():
             if event.type == pygame.QUIT: # checks if the window close button is pressed
                 return # and exist the game loop (closes the window)
@@ -66,7 +66,7 @@ def main():
                         astriod.kill()
                     
                 else:
-                    log_event("player_hit")
+                    #log_event("player_hit")
                     print("Game over!")  
                     print(f"from {hit_score.hit} targets hit, {kill_score.kill} where kills")
                     sys.exit()
@@ -75,7 +75,7 @@ def main():
             for shot in shots:
                 if astriod.collides_with(shot):
                     hit_score.add() #add's plus 1 to the hit_score
-                    log_event("asteroid_shot")
+                    #log_event("asteroid_shot")
                     
                     kill_score.kill += astriod.split() # add's 0 or 1 to kill score and splits/kills the astriods
                     shot.kill()
